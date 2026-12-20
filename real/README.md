@@ -49,3 +49,9 @@ The pixel skyline is drawn locally by skyline.js at title layout time. Keep that
 ## Edition 04
 
 Nine pairs are in rotation. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
+
+## Public showcase
+
+Share [the comparison gallery](https://204-ai.github.io/rna6-arcade/real/#showcase) directly. It shows every pair, with the bridge first. The game links to it only after the sixth answer. The link carries no scores or challenge codes. This separation avoids accidental spoilers. The gallery is public.
+
+Record the original photo width and height in each pair's size array. Both images should share the same aspect ratio. The gallery uses those dimensions to reserve space before offscreen images load. Check the full view and the 4 by 3 crop on both mobile and desktop.

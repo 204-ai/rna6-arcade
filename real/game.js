@@ -200,7 +200,7 @@ function creditLine(id){
   if(pair.field)return '<div class="byline">Lisbon field photo · '+pair.date+'</div>'
   return `<div class="byline">Photo © <a href="${pair.url}" target="_blank" rel="noopener">${pair.author}</a> · <a href="${pair.licenseURL}" target="_blank" rel="noopener">${pair.license}</a> · resized &amp; cropped for play</div>`
 }
-function splitView(el,pair,full=false){
+function splitView(el,pair,full=false,lazy=false){
   const [photo,render]=pair.keys
   el.innerHTML=`<div class="split">
     <img alt="RNA VI" draggable="false"><img alt="Photo" draggable="false">
@@ -210,8 +210,9 @@ function splitView(el,pair,full=false){
     <div class="drag">Drag to compare</div></div>`
   const wrap=el.firstChild,slider=wrap.querySelector('input')
   const [right,left]=wrap.querySelectorAll('img')
-  if(full)left.onload=()=>{
-    const aspect=left.naturalWidth/left.naturalHeight
+  if(lazy)left.loading=right.loading="lazy"
+  if(full){
+    const aspect=pair.size[0]/pair.size[1]
     wrap.style.aspectRatio=aspect
     wrap.style.maxWidth=68*aspect+'svh'
     wrap.style.marginInline='auto'
@@ -250,6 +251,7 @@ $('photo').onclick=e=>{if(e.target===$('photo')||e.target.id==='exitPhoto')$('ph
 $('credits').innerHTML=landmarks.filter(pair=>!pair.field).map(({author,file,date,url,license,licenseURL})=>
   `<li><a href="${url}" target="_blank" rel="noopener">${file}</a> © ${author}, ${date} · <a href="${licenseURL}" target="_blank" rel="noopener">${license}</a></li>`).join('')
 function results(){
+  resultsURL=location.href
   const score=total(rows),hits=rows.filter(r=>r.hit),diff=rival&&score-total(rival)
   const bestKey='rna-vi-best-v1'
   let best
@@ -263,7 +265,7 @@ function results(){
     ${ids.map((id,i)=>`<button class="item"><img alt="" src="${source(id)}"><div>${deck[id][1]}<strong>${label(deck[id][0])}</strong></div>${split(rows[i])}${rival?split(rival[i]):''}</button>`).join('')}</div>
     <div class="actions"><button class="btn" id="share">Challenge a friend</button><button class="btn alt" id="again">New game</button></div>
     <div class="more">${offline?'<button id="save">Save playable challenge ↓</button>':''}<button id="copy">Copy ${location.protocol==='file:'?'code':'link'}</button></div>
-    <p id="notice" role="status"></p><button id="local">Pass device · same six →</button></section>`)
+    <p id="notice" role="status"></p><button id="local">Pass device · same six →</button><a class="gallery-link" href="#showcase">Explore all comparisons ↗</a></section>`)
   document.querySelectorAll('.item').forEach((el,i)=>el.onclick=()=>inspect(ids[i]))
   $('again').onclick=()=>play(null)
   $('local').onclick=()=>play({ids,rows})
@@ -300,8 +302,49 @@ function results(){
     }
   }
 }
-$('home').onclick=()=>{if(!['loading','playing','answer'].includes(state)||confirm('Leave this game?'))title()}
-window.onhashchange=title
+function showcase(){
+  const ordered=[...landmarks].sort((a,b)=>Number(b.keys==='qr')-Number(a.keys==='qr'))
+  screen('showcase',`<section class="gallery">
+    <div class="gallery-head"><div><small>RNA VI　✦　Lisbon showcase</small>
+    <h2>Real <em>or</em> RNA VI?</h2></div>
+    <button class="btn" id="copyGallery">Copy showcase link</button></div>
+    <p>Drag across each view to compare the photograph on the left with the game on the right.</p>
+    <div id="galleryNotice" role="status"></div>
+    ${ordered.map((pair,i)=>`<article>
+      <div class="row"><h3>${pair.title}</h3><small>${String(i+1).padStart(2,'0')} / ${String(ordered.length).padStart(2,'0')}</small></div>
+      <div class="pair"></div><p>${pair.note}</p>${creditLine(pair.keys[0])}
+    </article>`).join('')}
+    <button class="btn" id="leaveGallery">Play Real or RNA VI →</button></section>`)
+  stage.querySelectorAll('.pair').forEach((el,i)=>{
+    const pair=ordered[i]
+    splitView(el,pair,true,i>0)
+    el.querySelector('input').setAttribute('aria-label',pair.title+' · percentage of photograph visible')
+  })
+  $('leaveGallery').onclick=()=>$('home').click()
+  $('copyGallery').onclick=async()=>{
+    const link='https://204-ai.github.io/rna6-arcade/real/#showcase'
+    const note=$('galleryNotice')
+    try{
+      await navigator.clipboard.writeText(link)
+      note.textContent='Showcase link copied'
+    }catch{
+      note.innerHTML='<input aria-label="Showcase link" readonly>'
+      note.firstChild.value=link
+      note.firstChild.select()
+    }
+  }
+}
+function route(){
+  if(location.hash==='#showcase')showcase()
+  else if(state==='showcase'&&rows?.length===COUNT&&location.href===resultsURL)results()
+  else title()
+}
+let resultsURL
+$('home').onclick=()=>{
+  if(state==='showcase'){resultsURL=null;location.hash='';return}
+  if(!['loading','playing','answer'].includes(state)||confirm('Leave this game?'))title()
+}
+window.onhashchange=route
 window.onkeydown=e=>{
   if(e.repeat||guide.open||$('photo').open||e.altKey||e.ctrlKey||e.metaKey)return
   if(state==='playing'&&['ArrowLeft','ArrowRight'].includes(e.key)){
@@ -311,4 +354,4 @@ window.onkeydown=e=>{
     if(state==='answer')$('next').click()
   }
 }
-title()
+route()

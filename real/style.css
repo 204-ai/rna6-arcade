@@ -134,3 +134,18 @@ h1{font:900 min(15vw,22svh)/1 Impact,"Arial Black",sans-serif;color:#fff9f3;tran
 #photo:has(#comparison:not([hidden])){width:min(94vw,95svh,1240px);padding-top:56px}
 #comparison{margin-bottom:12px}
 #exitPhoto{top:8px;right:10px}
+
+.gallery-link{display:block;color:var(--gold);margin:18px auto 0;text-underline-offset:4px;font-weight:bold}
+.gallery{width:min(100%,1120px);min-width:0;margin:20px auto 60px}
+.gallery-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gallery h2{font-size:clamp(36px,6vw,78px);font-style:italic;font-weight:1000}
+.gallery h2 em{font-family:Georgia,serif;color:var(--gold);font-size:.65em}
+.gallery p{color:#e5d6e8;font-size:clamp(15px,1.35vw,18px);line-height:1.45;margin-top:12px}
+.gallery article{margin-top:42px;border-top:1px solid #fff3;padding-top:20px}
+.gallery h3{margin:0;font-size:clamp(20px,3vw,34px);letter-spacing:-.04em}
+.gallery .row small{white-space:nowrap}
+.gallery .split{border-radius:8px}
+.gallery .btn{min-height:44px;font-size:16px}
+#galleryNotice{color:var(--gold);margin-top:10px}
+#galleryNotice input{width:100%;padding:8px}
+#leaveGallery{margin:48px auto}
