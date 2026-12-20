@@ -1,5 +1,6 @@
 // Stable keys keep old challenge links playable. [isPhoto, caption, field note]
 const deck = {
+ 5:[false,'A Mata · Anjos','The plant shop and café share a recessed frontage. Look for the line of stickers along the door frame.'],
  a:[false,'Maria Food Hub','The café occupies three arches. The fourth, uphill behind the green doors, belongs to the next premises.'],
  b:[true,'A rounded corner','Look under the red wall. The brackets follow the curve of the balcony, while two separate awnings shade the shop below.'],
  c:[false,'Rua Maria Andrade','The upper floors project over the shops. The strip of shade below them comes from that overhang.'],
@@ -16,4 +17,20 @@ const deck = {
  n:[false,'Across from A Mata','The narrow dark rectangles near the pavement are vents. The ground-floor windows start higher up the wall.'],
  o:[false,'The garage entrance','The garage leads through the building beside A Mata. Its floor follows the two sides of the sloping entrance.'],
  p:[true,'Zebra crossing','The white stripes run straight over the stone joints. Look for individual stones where the paint has worn away.']
+}
+
+// Photo key first, game key second. Keep both versions together.
+const landmarks=[
+  {"keys":"23","title":"Parque Eduardo VII","note":"The clipped hedges trace a long path downhill. The two rows of lamps frame the distant river.","author":"Jules Verne Times Two","date":"29 April 2020","file":"Empty Parque Eduardo VII during the COVID-19 lockdown, Lisbon, Portugal julesvernex2-2.jpg","url":"https://commons.wikimedia.org/wiki/File:Empty_Parque_Eduardo_VII_during_the_COVID-19_lockdown,_Lisbon,_Portugal_julesvernex2-2.jpg","license":"CC BY-SA 4.0","licenseURL":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  {"keys":"01","title":"Casa dos Bicos","note":"Light catches one face of each stone pyramid. Look for the rows that stop at the arched windows.","author":"Alvesgaspar","date":"12 May 2013","file":"Lisboa May 2013-12.jpg","url":"https://commons.wikimedia.org/wiki/File:Lisboa_May_2013-12.jpg","license":"CC BY-SA 3.0","licenseURL":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  {"keys":"qr","title":"Ponte 25 de Abril","note":"The suspension cables dip between the towers. The bridge shadow crosses the Tagus diagonally below them.","author":"Mike","date":"27 August 2017","file":"25 De Abril Bridge (226290561).jpeg","url":"https://commons.wikimedia.org/wiki/File:25_De_Abril_Bridge_(226290561).jpeg","license":"CC BY 3.0","licenseURL":"https://creativecommons.org/licenses/by/3.0/"},
+  {"keys":"st","title":"Fundação Champalimaud","note":"Look for the circle in the wall under the glass tube. The curve of the building hides part of the opening.","author":"Kent Wang","date":"19 January 2026","file":"Glass bridge of Fundação Champalimaud 15.jpg","url":"https://commons.wikimedia.org/wiki/File:Glass_bridge_of_Funda%C3%A7%C3%A3o_Champalimaud_15.jpg","license":"CC BY 4.0","licenseURL":"https://creativecommons.org/licenses/by/4.0/"},
+  {"keys":"uv","title":"Miradouro da Graça","note":"The dark branches frame the rooftops below Graça. Follow the horizon left to find the bridge in the haze.","author":"Bosc d’Anjou","date":"7 February 2016","file":"Lisbon at dusk (24691272410).jpg","url":"https://commons.wikimedia.org/wiki/File:Lisbon_at_dusk_(24691272410).jpg","license":"CC BY 2.0","licenseURL":"https://creativecommons.org/licenses/by/2.0/"},
+  {"keys":"wx","title":"Convento do Carmo","note":"The nave is open to the sky. The surviving arches cast shadows across the central aisle.","author":"Kent Wang","date":"22 June 2026","file":"Nave of Igreja do Convento do Carmo (Lisbon) 81.jpg","url":"https://commons.wikimedia.org/wiki/File:Nave_of_Igreja_do_Convento_do_Carmo_(Lisbon)_81.jpg","license":"CC BY 4.0","licenseURL":"https://creativecommons.org/licenses/by/4.0/"},
+  {"keys":"yz","title":"Palácio de São Bento","note":"Count the five arches below the six columns. In the full panorama the portico sits just right of centre.","author":"Alvesgaspar","date":"April 2009","file":"Parlamento April 2009-1a.jpg","url":"https://commons.wikimedia.org/wiki/File:Parlamento_April_2009-1a.jpg","license":"CC BY-SA 3.0","licenseURL":"https://creativecommons.org/licenses/by-sa/3.0/"},
+]
+for(const pair of landmarks){
+  const [photo,game]=pair.keys
+  deck[photo]=[true,pair.title,pair.note,pair]
+  deck[game]=[false,pair.title,pair.note,pair]
 }

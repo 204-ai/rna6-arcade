@@ -23,15 +23,23 @@ function fragment(ids,rows){
 function daily(date=new Date()){
   const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon'}).format(date)
   let seed=Number(day.replaceAll('-',''))
-  const ids=drawDeck(()=>{
+  const random=()=>{
     seed=(Math.imul(seed,1664525)+1013904223)>>>0
     return seed/4294967296
-  },'abcdefghijklmnop'.split(''))
+  }
+  const ids=drawDeck(random)
   return {ids,day}
 }
-function drawDeck(random=Math.random,pool=Object.keys(deck)){
-  if(pool.length<COUNT)throw Error('Six distinct shots required')
-  return Array.from({length:COUNT},()=>pool.splice(Math.floor(random()*pool.length),1)[0])
+function take(pool,count,random){
+  if(pool.length<count)throw Error('Insufficient distinct shots')
+  return Array.from({length:count},()=>pool.splice(Math.floor(random()*pool.length),1)[0])
+}
+function drawDeck(random=Math.random){
+  const street=Object.keys(deck).filter(id=>!deck[id][3])
+  const bridge=landmarks.find(pair=>pair.title==='Ponte 25 de Abril')
+  const pick=pair=>pair.keys[Math.floor(random()*2)]
+  const others=take(landmarks.filter(pair=>pair!==bridge),4,random).map(pick)
+  return [pick(bridge),...take([...others,...take(street,1,random)],5,random)]
 }
 const source=id=>typeof embedded==='undefined'?'images/'+id+'.jpg':embedded[id]
 const cache=new Map()
@@ -74,15 +82,16 @@ $('sound').onclick=()=>{
 $('help').onclick=()=>guide.showModal()
 $('close').onclick=()=>guide.close()
 function screen(mode,html){
+  document.body.classList.toggle('title',mode==='title')
   generation++;cancelAnimationFrame(raf);state=mode
   $('help').disabled=mode==='playing'||mode==='loading'
   stage.innerHTML=html;window.scrollTo(0,0)
 }
-async function title(){
+function title(){
   const invite=challenge(location.hash||document.documentElement.dataset.invite||'')
-  screen('title',`<section class="hero"><canvas id="cover"></canvas>
-  <div class="tag">Lisbon, Portugal　 /　 Vol. 01</div>
-  <h1>REAL<em>or</em><span>RNA VI?</span></h1>
+  screen('title',`<section class="hero">${$('poster').innerHTML}
+  <div class="tag">Lisboa　 /　 Vol. 02</div>
+  <h1 aria-label="Real or RNA VI?"><span class="question">REAL <em>or</em></span><span class="brand">${$('logo').innerHTML}</span></h1>
   <p>${invite?'A friend scored '+total(invite.rows)+' points. Can you beat them on the same six shots?':'Street photo or in-game shot? Call it before the pixels give it away.'}</p>
   <button class="btn" id="start">${invite?'Play challenge':'Start game'} <span>→</span></button>
   <div class="meta">6 rounds <b>✦</b> 12s per shot</div><div class="more"><button id="daily">Daily Lisbon ↗</button></div></section>`)
@@ -98,13 +107,7 @@ async function title(){
       else alert('This challenge code is incomplete or uses a different deck.')
     }
   }
-  const canvas=$('cover'),img=await load('cover')
-  const cover=()=>{
-    if(!canvas.isConnected)return
-    canvas.width=innerWidth;canvas.height=innerHeight
-    paint(canvas,img,Math.round(Math.max(66,innerWidth/10)))
-  }
-  cover();window.onresize=cover
+
 }
 function play(invite){
   day=invite?.day
@@ -125,7 +128,7 @@ async function next(){
   if(task!==generation)return
   screen('playing',`<section class="round">
     <div class="row"><small>${day?"Daily":"Round"} 0${index+1} / 06</small><span class="stats" id="clock">0.00s</span><span class="stats" id="score">${total(rows)} PTS</span></div>
-    <div class="frame"><canvas aria-label="Guess this Lisbon scene" width="600" height="450" id="shot"></canvas></div>
+    <div class="frame"><canvas aria-label="Guess this Lisbon scene" width="1200" height="900" id="shot"></canvas></div>
     <div id="controls"><div class="meter"><div id="fill"></div></div>
     <div class="actions"><button id="real" class="btn alt"><kbd>←</kbd> Real</button><button id="rna" class="btn">RNA VI <kbd>→</kbd></button></div></div></section>`)
   const canvas=$('shot')
@@ -136,7 +139,7 @@ async function next(){
     state='answer';cancelAnimationFrame(raf);$('help').disabled=false
     const [photo,caption]=deck[ids[index]],hit=ms<LIMIT&&value===photo
     const r={ms,hit};rows.push(r);tone(hit?740:165)
-    paint(canvas,img,600)
+    paint(canvas,img,canvas.width)
     $('score').textContent=total(rows)+' PTS';$('clock').textContent=seconds(ms)
     canvas.insertAdjacentHTML('afterend',`<div class="answer" role="status">
       <small class="${hit?'green':'red'}">${hit?'Correct':ms===LIMIT?'Time’s up':'Miss'} · +${points(r)} pts</small>
@@ -145,13 +148,20 @@ async function next(){
       ${rival?'<span>Rival · '+points(rival[index])+' pts</span>':''}</div>
       <button class="btn" id="next" style="width:100%">${index===COUNT-1?'Compare scores':'Next shot'} <span>→</span></button>`
     document.querySelector('.fact').textContent=deck[ids[index]][2]
-    $('enlarge').onclick=()=>inspect(ids[index])
+    const id=ids[index]
+    $('enlarge').onclick=()=>inspect(id)
+    if(deck[id][3]){
+      $('enlarge').textContent='Compare'
+      $('enlarge').className='compare'
+      $('enlarge').setAttribute('aria-label','Compare photo and game')
+      document.querySelector('.fact').insertAdjacentHTML('afterend',creditLine(id))
+    }
     $('next').onclick=next
   }
   function tick(){
     const elapsed=performance.now()-start
     if(elapsed>=LIMIT)return guess(null)
-    const columns=elapsed>=10000?600:Math.min(600,Math.round(9*(600/9)**(elapsed/10000)))
+    const columns=elapsed>=10000?canvas.width:Math.round(9*(canvas.width/9)**(elapsed/10000))
     if(last!==columns){paint(canvas,img,columns);last=columns}
     $('clock').textContent=seconds(elapsed)
     $('fill').style.transform='scaleX('+(1-elapsed/LIMIT)+')'
@@ -160,15 +170,34 @@ async function next(){
   $('real').onclick=()=>guess(true);$('rna').onclick=()=>guess(false)
   start=performance.now();tick()
 }
+function creditLine(id){
+  const [photo,,,pair]=deck[id]
+  if(!photo||!pair)return ''
+  return `<div class="byline">Photo © <a href="${pair.url}" target="_blank" rel="noopener">${pair.author}</a> · <a href="${pair.licenseURL}" target="_blank" rel="noopener">${pair.license}</a> · resized &amp; cropped for play</div>`
+}
 function inspect(id){
-  const photo=$('photo')
-  $('full').src=source(id)
-  $('full').alt=deck[id][1]
-  $('credit').textContent=label(deck[id][0])+' · '+deck[id][1]
-  $('detail').textContent=deck[id][2]
+  const photo=$('photo'), pair=deck[id][3]
+  $('switch').hidden=!pair
+  function show(key){
+    $('full').src=source(key)
+    $('full').alt=deck[key][1]
+    $('credit').textContent=label(deck[key][0])+' · '+deck[key][1]
+    $('detail').textContent=deck[key][2]
+    $('attribution').innerHTML=creditLine(key)
+    for(const button of $('switch').children)button.setAttribute('aria-pressed',String(button.value===key))
+  }
+  if(pair){
+    for(const [j,button] of [...$('switch').children].entries()){
+      button.value=pair.keys[j]
+      button.onclick=()=>show(button.value)
+    }
+  }
+  show(id)
   photo.showModal()
 }
-$('photo').onclick=()=>$('photo').close()
+$('photo').onclick=e=>{if(e.target===$('photo')||e.target.id==='exitPhoto')$('photo').close()}
+$('credits').innerHTML=landmarks.map(({author,file,date,url,license,licenseURL})=>
+  `<li><a href="${url}" target="_blank" rel="noopener">${file}</a> © ${author}, ${date} · <a href="${licenseURL}" target="_blank" rel="noopener">${license}</a></li>`).join('')
 function results(){
   const score=total(rows),hits=rows.filter(r=>r.hit),diff=rival&&score-total(rival)
   const bestKey='rna-vi-best-v1'
