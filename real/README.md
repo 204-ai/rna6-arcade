@@ -27,7 +27,7 @@ Real shots are Lisbon project field photographs from December 8 and 15. Engine v
 
 ## Lisbon landmarks · Edition 02
 
-Compare switches between the original viewpoints after a guess. Camera alignment is approximate. All eight game frames are from the v32 WebGPU study. The A Mata street reference stays private. Its game shot can appear in the street slot.
+Each matched answer shows a split view automatically. Drag across the image or focus the slider and use arrow keys. Select Photo or RNA VI for a single image, then select that label again to restore the split. Full view opens the uncropped comparison. Camera alignment is approximate. All eight game frames are from the v32 WebGPU study. The A Mata street reference stays private. Its game shot can appear in the street slot.
 
 The following Wikimedia Commons photos are resized, recompressed and cropped for play under the linked licences. No endorsement is implied.
 
@@ -40,3 +40,8 @@ The following Wikimedia Commons photos are resized, recompressed and cropped for
 - [Parlamento April 2009-1a.jpg](https://commons.wikimedia.org/wiki/File:Parlamento_April_2009-1a.jpg) © Alvesgaspar, April 2009 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
 To add a pair, reserve two unused keys. The first is the photograph, the second is the engine capture. Add one entry to landmarks in deck.js, including author, original file, date, Commons page and licence. Keep the order stable within a daily edition. Check the framing in the 4 × 3 reveal and the full comparison.
+
+
+## Arcade screen
+
+The pixel skyline is drawn locally by skyline.js at title layout time. Keep that artwork distinct from the main game loading screen. The shared VI lettering and sunset colours carry the identity across. During each round the same centred crop moves from 12 × 9 to 1536 × 1152 over ten seconds. Each level doubles both dimensions so the grid stays fixed during the fade. The last two seconds are fully sharp.

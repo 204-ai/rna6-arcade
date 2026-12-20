@@ -51,17 +51,32 @@ function load(id){
   }
   return cache.get(id)
 }
-// Always sample a centred 4:3 crop for competitive rounds, including portrait phones.
-const buffer=document.createElement('canvas')
-function paint(canvas,image,columns){
-  const ctx=canvas.getContext('2d'), ratio=canvas.width/canvas.height
+// Crop once. All seven subdivisions share the same origin and outer edges.
+// A parent pixel is the average of its four children. Blend only the detail.
+function prepareReveal(canvas,image){
+  const ctx=canvas.getContext('2d',{alpha:false})
+  const width=canvas.width,height=canvas.height,ratio=width/height
   const w=Math.min(image.width,image.height*ratio),h=w/ratio
-  buffer.width=columns;buffer.height=Math.round(columns/ratio)
-  const tiny=buffer.getContext('2d')
-  tiny.imageSmoothingQuality='high'
-  tiny.drawImage(image,(image.width-w)/2,(image.height-h)/2,w,h,0,0,columns,buffer.height)
+  const levels=[]
+  for(let n=0;n<=7;n++){
+    const layer=document.createElement('canvas')
+    layer.width=width>>n;layer.height=height>>n
+    const c=layer.getContext('2d',{alpha:false})
+    if(n)c.drawImage(levels[0],0,0,layer.width,layer.height)
+    else c.drawImage(image,(image.width-w)/2,(image.height-h)/2,w,h,0,0,width,height)
+    levels.unshift(layer)
+  }
   ctx.imageSmoothingEnabled=false
-  ctx.drawImage(buffer,0,0,canvas.width,canvas.height)
+  let done=false
+  return elapsed=>{
+    if(done)return
+    const t=Math.min(1,elapsed/10000)*7,i=Math.floor(t),f=t-i
+    ctx.drawImage(levels[i],0,0,width,height)
+    if(i===7){done=true;return}
+    ctx.globalAlpha=f*f*(3-2*f)
+    ctx.drawImage(levels[i+1],0,0,width,height)
+    ctx.globalAlpha=1
+  }
 }
 let day,state,ids,rows,rival,start,raf,generation=0,audio,sound=false
 function tone(f){
@@ -82,23 +97,30 @@ $('sound').onclick=()=>{
 $('help').onclick=()=>guide.showModal()
 $('close').onclick=()=>guide.close()
 function screen(mode,html){
+  watchSky.disconnect()
   document.body.classList.toggle('title',mode==='title')
   generation++;cancelAnimationFrame(raf);state=mode
   $('help').disabled=mode==='playing'||mode==='loading'
   stage.innerHTML=html;window.scrollTo(0,0)
 }
+const watchSky=new ResizeObserver(entries=>{
+  for(const entry of entries)if(entry.target.isConnected)skyline(entry.target)
+})
 function title(){
   const invite=challenge(location.hash||document.documentElement.dataset.invite||'')
-  screen('title',`<section class="hero">${$('poster').innerHTML}
-  <div class="tag">Lisboa　 /　 Vol. 02</div>
-  <h1 aria-label="Real or RNA VI?"><span class="question">REAL <em>or</em></span><span class="brand">${$('logo').innerHTML}</span></h1>
-  <p>${invite?'A friend scored '+total(invite.rows)+' points. Can you beat them on the same six shots?':'Street photo or in-game shot? Call it before the pixels give it away.'}</p>
-  <button class="btn" id="start">${invite?'Play challenge':'Start game'} <span>→</span></button>
-  <div class="meta">6 rounds <b>✦</b> 12s per shot</div><div class="more"><button id="daily">Daily Lisbon ↗</button></div></section>`)
+  screen('title',`<section class="hero"><canvas id="city" aria-hidden="true"></canvas>
+    <div class="marquee"><div class="arcade">ARCADE</div>
+    <h1 aria-label="Real or RNA VI?"><span class="question">REAL <em>or</em></span><span class="brand">${$('logo').innerHTML}</span></h1>
+    <p>${invite?'Beat '+total(invite.rows)+' points on the same six shots.':'Lisbon street photo or in-game shot?'}</p></div>
+    <div class="console">
+    <div class="modes"><button class="btn" id="start"><span>▶</span> ${invite?'Play challenge':'Quick play'}</button>
+    <button class="btn" id="daily">Daily Lisbon</button></div>
+    <div class="meta">6 rounds <b>✦</b> 12s per shot</div><div class="more"></div></div></section>`)
+  skyline($('city'));watchSky.observe($('city'))
   $('start').onclick=()=>play(invite)
   $('daily').onclick=()=>play(daily())
   if(location.protocol==='file:'){
-    $('daily').parentElement.insertAdjacentHTML('beforeend','<button id="join">Enter challenge code</button>')
+    document.querySelector('.more').insertAdjacentHTML('beforeend','<button id="join">Enter challenge code</button>')
     $('join').onclick=()=>{
       const code=prompt('Paste a challenge code')
       if(code===null)return
@@ -120,7 +142,11 @@ async function next(){
   screen('loading','<small role="status">Loading shot…</small>')
   const task=generation
   let img
-  try{img=await load(ids[index])}catch{
+  try{
+    const pair=deck[ids[index]][3]
+    if(pair)await Promise.all([...pair.keys].map(load))
+    img=await load(ids[index])
+  }catch{
     if(task!==generation)return
     stage.innerHTML='<section><p>Couldn’t load this shot.</p><button id="retry" class="btn">Retry</button></section>'
     $('retry').onclick=next;return
@@ -128,41 +154,40 @@ async function next(){
   if(task!==generation)return
   screen('playing',`<section class="round">
     <div class="row"><small>${day?"Daily":"Round"} 0${index+1} / 06</small><span class="stats" id="clock">0.00s</span><span class="stats" id="score">${total(rows)} PTS</span></div>
-    <div class="frame"><canvas aria-label="Guess this Lisbon scene" width="1200" height="900" id="shot"></canvas></div>
+    <div class="frame"><canvas aria-label="Guess this Lisbon scene" width="1536" height="1152" id="shot"></canvas></div>
     <div id="controls"><div class="meter"><div id="fill"></div></div>
     <div class="actions"><button id="real" class="btn alt"><kbd>←</kbd> Real</button><button id="rna" class="btn">RNA VI <kbd>→</kbd></button></div></div></section>`)
   const canvas=$('shot')
-  let last=0
+  const reveal=prepareReveal(canvas,img)
   function guess(value){
     if(state!=='playing')return
     const ms=Math.min(LIMIT,Math.floor(performance.now()-start))
     state='answer';cancelAnimationFrame(raf);$('help').disabled=false
     const [photo,caption]=deck[ids[index]],hit=ms<LIMIT&&value===photo
     const r={ms,hit};rows.push(r);tone(hit?740:165)
-    paint(canvas,img,canvas.width)
+    reveal(10000)
     $('score').textContent=total(rows)+' PTS';$('clock').textContent=seconds(ms)
-    canvas.insertAdjacentHTML('afterend',`<div class="answer" role="status">
+    const id=ids[index],pair=deck[id][3]
+    const frame=canvas.parentElement
+    frame.closest('.round').classList.add('revealed')
+    frame.insertAdjacentHTML('beforebegin',`<div class="verdict" role="status">
       <small class="${hit?'green':'red'}">${hit?'Correct':ms===LIMIT?'Time’s up':'Miss'} · +${points(r)} pts</small>
-      <button id="enlarge" aria-label="View full shot">⤢</button><h2>${photo?'Real photo':'RNA VI'}</h2><p>${caption}</p></div>`)
-    $('controls').innerHTML=`<p class="fact"></p><div class="scoreline"><span>${ms===LIMIT?'No guess':'You · '+label(value)+' · '+seconds(ms)}</span>
+      <strong>${photo?'Real photo':'RNA VI'}</strong></div>`)
+    if(pair)splitView(frame,pair)
+    $('controls').innerHTML=`<div class="caption"><strong>${caption}</strong>
+      <button id="enlarge">Full view ⤢</button></div>
+      <p class="fact"></p>${pair?creditLine(pair.keys[0]):''}
+      <div class="scoreline"><span>${ms===LIMIT?'No guess':'You · '+label(value)+' · '+seconds(ms)}</span>
       ${rival?'<span>Rival · '+points(rival[index])+' pts</span>':''}</div>
       <button class="btn" id="next" style="width:100%">${index===COUNT-1?'Compare scores':'Next shot'} <span>→</span></button>`
-    document.querySelector('.fact').textContent=deck[ids[index]][2]
-    const id=ids[index]
+    document.querySelector('.fact').textContent=deck[id][2]
     $('enlarge').onclick=()=>inspect(id)
-    if(deck[id][3]){
-      $('enlarge').textContent='Compare'
-      $('enlarge').className='compare'
-      $('enlarge').setAttribute('aria-label','Compare photo and game')
-      document.querySelector('.fact').insertAdjacentHTML('afterend',creditLine(id))
-    }
     $('next').onclick=next
   }
   function tick(){
     const elapsed=performance.now()-start
     if(elapsed>=LIMIT)return guess(null)
-    const columns=elapsed>=10000?canvas.width:Math.round(9*(canvas.width/9)**(elapsed/10000))
-    if(last!==columns){paint(canvas,img,columns);last=columns}
+    reveal(elapsed)
     $('clock').textContent=seconds(elapsed)
     $('fill').style.transform='scaleX('+(1-elapsed/LIMIT)+')'
     raf=requestAnimationFrame(tick)
@@ -175,25 +200,46 @@ function creditLine(id){
   if(!photo||!pair)return ''
   return `<div class="byline">Photo © <a href="${pair.url}" target="_blank" rel="noopener">${pair.author}</a> · <a href="${pair.licenseURL}" target="_blank" rel="noopener">${pair.license}</a> · resized &amp; cropped for play</div>`
 }
+function splitView(el,pair,full=false){
+  const [photo,render]=pair.keys
+  el.innerHTML=`<div class="split">
+    <img alt="RNA VI" draggable="false"><img alt="Photo" draggable="false">
+    <div class="rule"><span>‹　›</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare photo on left with RNA VI on right">
+    <div class="labels"><button>Photo</button><button>RNA VI</button></div>
+    <div class="drag">Drag to compare</div></div>`
+  const wrap=el.firstChild,slider=wrap.querySelector('input')
+  const [right,left]=wrap.querySelectorAll('img')
+  if(full)left.onload=()=>wrap.style.aspectRatio=left.naturalWidth+'/'+left.naturalHeight
+  right.src=source(render);left.src=source(photo)
+  const [photoBtn,gameBtn]=wrap.querySelectorAll('button')
+  function move(value){
+    slider.value=value
+    wrap.style.setProperty('--pos',value+'%')
+    slider.setAttribute('aria-valuetext',value+'% photograph')
+    photoBtn.setAttribute('aria-pressed',String(value===100))
+    gameBtn.setAttribute('aria-pressed',String(value===0))
+    wrap.classList.toggle('solo',value===0||value===100)
+    wrap.querySelector('.drag').hidden=value!==50
+  }
+  slider.oninput=()=>move(slider.valueAsNumber)
+  photoBtn.onclick=()=>move(slider.valueAsNumber===100?50:100)
+  gameBtn.onclick=()=>move(slider.valueAsNumber===0?50:0)
+  move(50)
+}
 function inspect(id){
-  const photo=$('photo'), pair=deck[id][3]
-  $('switch').hidden=!pair
-  function show(key){
-    $('full').src=source(key)
-    $('full').alt=deck[key][1]
-    $('credit').textContent=label(deck[key][0])+' · '+deck[key][1]
-    $('detail').textContent=deck[key][2]
-    $('attribution').innerHTML=creditLine(key)
-    for(const button of $('switch').children)button.setAttribute('aria-pressed',String(button.value===key))
+  const pair=deck[id][3]
+  $('full').hidden=!!pair
+  $('comparison').hidden=!pair
+  if(pair)splitView($('comparison'),pair,true)
+  else{
+    $('full').src=source(id)
+    $('full').alt=deck[id][1]
   }
-  if(pair){
-    for(const [j,button] of [...$('switch').children].entries()){
-      button.value=pair.keys[j]
-      button.onclick=()=>show(button.value)
-    }
-  }
-  show(id)
-  photo.showModal()
+  $('credit').textContent=deck[id][1]
+  $('detail').textContent=deck[id][2]
+  $('attribution').innerHTML=pair?creditLine(pair.keys[0]):''
+  $('photo').showModal()
 }
 $('photo').onclick=e=>{if(e.target===$('photo')||e.target.id==='exitPhoto')$('photo').close()}
 $('credits').innerHTML=landmarks.map(({author,file,date,url,license,licenseURL})=>

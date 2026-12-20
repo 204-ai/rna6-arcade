@@ -10,14 +10,6 @@
 <body>
 <header><button id="home" aria-label="Return to title"><span class="mark"></span>RNA VI <span>ARCADE</span></button>
 <nav><button id="sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="help" aria-label="How to play">?</button></nav></header>
-<template id="poster"><div class="b-panels" aria-hidden="true">
-        <div class="b-pane cast"><i></i></div><div class="b-pane fortwo"><i></i></div>
-        <div class="b-pane ferry"><i></i></div><div class="b-pane coast"><i></i></div>
-        <svg class="b-cuts" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path class="desktop-cuts" d="M8 0L0 100 M4.48 44L100 40 M2.16 73L100 79 M50 75.93L45 100"/>
-          <path class="phone-cuts" d="M28 0L23 100 M53 0L48 100 M78 0L73 100"/>
-        </svg>
-      </div></template>
 <template id="logo"><span class="b-initials" aria-hidden="true">RNA</span><svg class="b-numeral" viewBox="0 0 118 92" aria-hidden="true" focusable="false">
           <defs><linearGradient id="numeral-sunset" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#7567e8"/><stop offset=".42" stop-color="#f558b4"/><stop offset=".76" stop-color="#ff9b72"/><stop offset="1" stop-color="#ffd47e"/></linearGradient></defs>
           <g fill="url(#numeral-sunset)" stroke="#ffce91" stroke-width="1.8" stroke-linejoin="round">
@@ -26,12 +18,13 @@
           </g>
         </svg></template>
 <main id="stage"></main>
-<dialog id="photo"><button id="exitPhoto" aria-label="Close image">×</button><div id="switch" hidden><button>Photo</button><button>RNA VI</button></div><img id="full" alt=""><small id="credit"></small><p id="detail"></p><div id="attribution"></div></dialog>
+<dialog id="photo"><button id="exitPhoto" aria-label="Close image">×</button><div id="comparison"></div><img id="full" alt=""><small id="credit"></small><p id="detail"></p><div id="attribution"></div></dialog>
 <dialog id="guide"><button id="close" aria-label="Close">×</button><small>FIELD GUIDE / 01</small><h2>How to play</h2>
 <p>Six views of Lisbon. Each starts in blocks and comes into focus over 10 seconds. You have 2 more seconds to decide.</p>
-<p>Daily Lisbon gives everyone the same six views until midnight in Lisbon. Start game draws a fresh set.</p>
+<p>Daily Lisbon gives everyone the same six views until midnight in Lisbon. Quick play draws a fresh set.</p>
 <p>Choose <b>Real</b> for a photograph or <b>RNA VI</b> for an in-game shot. Use the buttons or the left and right arrows.</p>
 <p>Correct guesses earn 1,000 points minus one point every 15 ms. Misses and timeouts earn zero. Total points win. The clock keeps running if you switch tabs.</p>
+<p>After a landmark guess, drag the divider to compare both versions. Tap either label to see that version alone.</p>
 <p>Share a challenge at the finish. Everyone gets the same six shots and a round-by-round comparison. Scores are friendly and self-reported.</p>
 <details><summary>Image credits</summary>
 <p>Landmark photographs from Wikimedia Commons. Each preview is resized, recompressed and cropped for play under the linked licence. No endorsement is implied.</p>
@@ -39,5 +32,5 @@
 <p>Game geography © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Direção-Geral do Território, Portugal · Câmara Municipal de Lisboa, Lisboa Aberta. Adapted <a href="https://commons.wikimedia.org/wiki/File:Platanus_scanned_leaves.png">Platanus leaves</a> by Andrikkos, isolated, recoloured and resized under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://polyhaven.com/a/island_tree_01">Island Tree 01</a> by Poly Haven, CC0.</p>
 </details>
 </dialog>
-<script src="deck.js"></script><script src="game.js"></script>
+<script src="skyline.js"></script><script src="deck.js"></script><script src="game.js"></script>
 </body></html>
