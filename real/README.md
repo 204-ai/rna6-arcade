@@ -4,7 +4,7 @@ Open index.html to play offline. The static site needs no dependencies, accounts
 
 ## Daily Lisbon
 
-Daily Lisbon draws the same six shots for everyone on a given Lisbon calendar day. The date comes from the device clock in the Europe/Lisbon time zone. Both modes open on Ponte 25 de Abril, then mix four other landmark pairs with one street shot. Each location appears once per game. Existing links keep their original sequence.
+Daily Lisbon draws the same six shots for everyone on a given Lisbon calendar day. The date comes from the device clock in the Europe/Lisbon time zone. Both modes open on Ponte 25 de Abril, then draw five other matched locations. Either side can be the guessing image. Each location appears once per game. Existing links keep their original sequence, including single shots from earlier editions.
 
 ## Share a challenge
 
@@ -13,8 +13,8 @@ On supported phones, Challenge a friend opens the native share sheet. Copy link 
 ## Add a location
 
 1. Choose photographs cleared for public use and HUD-free RNA VI frames. Check for personal details and strip metadata. Keep the subject inside a centred 4 by 3 crop with at least 600 by 450 pixels.
-2. Add a JPEG in images with an unused single lowercase letter or digit as its name. For example, images/6.jpg.
-3. Add 6:[true,'Location','A short observation about this shot.'] to deck.js for a photograph or use false for an engine capture. Keep existing keys stable for shared links. Use plain text captions without HTML. Keep the overall deck balanced. Each six-shot draw is random without replacement.
+2. Set the game camera to the photo aspect ratio. Match the near and far edges by moving the camera first, then refine heading, pitch and field of view. Check the full view and centre crop at the split. Keep private reference imagery out of this repo.
+3. Add two JPEGs under images using unused single lowercase letters or digits. Add a landmarks entry to deck.js with keys in photo then game order, title and note. Include the Commons credits below for licensed images. For cleared project photos use field:true and date. Reserve the standalone deck entries for legacy links.
 4. Open index.html and check the new view. Run node package.mjs from this folder to make the optional single-file edition one directory above it.
 
 ## Hosting
@@ -27,7 +27,7 @@ Real shots are Lisbon project field photographs from December 8 and 15. Engine v
 
 ## Lisbon landmarks · Edition 02
 
-Each matched answer shows a split view automatically. Drag across the image or focus the slider and use arrow keys. Select Photo or RNA VI for a single image, then select that label again to restore the split. Full view opens the uncropped comparison. Camera alignment is approximate. All eight game frames are from the v32 WebGPU study. The A Mata street reference stays private. Its game shot can appear in the street slot.
+Each matched answer shows a split view automatically. Drag across the image or focus the slider and use arrow keys. Select Photo or RNA VI for a single image, then select that label again to restore the split. Full view opens the uncropped comparison. Camera alignment is approximate. The original landmark frames come from the v32 WebGPU study. The A Mata street reference stays private. Its game shot is reserved for old challenges.
 
 The following Wikimedia Commons photos are resized, recompressed and cropped for play under the linked licences. No endorsement is implied.
 
@@ -45,3 +45,7 @@ To add a pair, reserve two unused keys. The first is the photograph, the second 
 ## Arcade screen
 
 The pixel skyline is drawn locally by skyline.js at title layout time. Keep that artwork distinct from the main game loading screen. The shared VI lettering and sunset colours carry the identity across. During each round the same centred crop moves from 12 × 9 to 1536 × 1152 over ten seconds. Each level doubles both dimensions so the grid stays fixed during the fade. The last two seconds are fully sharp.
+
+## Edition 04
+
+Nine pairs are in rotation. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.

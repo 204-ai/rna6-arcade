@@ -35,11 +35,10 @@ function take(pool,count,random){
   return Array.from({length:count},()=>pool.splice(Math.floor(random()*pool.length),1)[0])
 }
 function drawDeck(random=Math.random){
-  const street=Object.keys(deck).filter(id=>!deck[id][3])
   const bridge=landmarks.find(pair=>pair.title==='Ponte 25 de Abril')
   const pick=pair=>pair.keys[Math.floor(random()*2)]
-  const others=take(landmarks.filter(pair=>pair!==bridge),4,random).map(pick)
-  return [pick(bridge),...take([...others,...take(street,1,random)],5,random)]
+  const others=take(landmarks.filter(pair=>pair!==bridge),COUNT-1,random)
+  return [bridge,...others].map(pick)
 }
 const source=id=>typeof embedded==='undefined'?'images/'+id+'.jpg':embedded[id]
 const cache=new Map()
@@ -198,6 +197,7 @@ async function next(){
 function creditLine(id){
   const [photo,,,pair]=deck[id]
   if(!photo||!pair)return ''
+  if(pair.field)return '<div class="byline">Lisbon field photo · '+pair.date+'</div>'
   return `<div class="byline">Photo © <a href="${pair.url}" target="_blank" rel="noopener">${pair.author}</a> · <a href="${pair.licenseURL}" target="_blank" rel="noopener">${pair.license}</a> · resized &amp; cropped for play</div>`
 }
 function splitView(el,pair,full=false){
@@ -210,7 +210,12 @@ function splitView(el,pair,full=false){
     <div class="drag">Drag to compare</div></div>`
   const wrap=el.firstChild,slider=wrap.querySelector('input')
   const [right,left]=wrap.querySelectorAll('img')
-  if(full)left.onload=()=>wrap.style.aspectRatio=left.naturalWidth+'/'+left.naturalHeight
+  if(full)left.onload=()=>{
+    const aspect=left.naturalWidth/left.naturalHeight
+    wrap.style.aspectRatio=aspect
+    wrap.style.maxWidth=68*aspect+'svh'
+    wrap.style.marginInline='auto'
+  }
   right.src=source(render);left.src=source(photo)
   const [photoBtn,gameBtn]=wrap.querySelectorAll('button')
   function move(value){
@@ -242,7 +247,7 @@ function inspect(id){
   $('photo').showModal()
 }
 $('photo').onclick=e=>{if(e.target===$('photo')||e.target.id==='exitPhoto')$('photo').close()}
-$('credits').innerHTML=landmarks.map(({author,file,date,url,license,licenseURL})=>
+$('credits').innerHTML=landmarks.filter(pair=>!pair.field).map(({author,file,date,url,license,licenseURL})=>
   `<li><a href="${url}" target="_blank" rel="noopener">${file}</a> © ${author}, ${date} · <a href="${licenseURL}" target="_blank" rel="noopener">${license}</a></li>`).join('')
 function results(){
   const score=total(rows),hits=rows.filter(r=>r.hit),diff=rival&&score-total(rival)

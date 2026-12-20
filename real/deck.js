@@ -7,10 +7,8 @@ const deck = {
  d:[true,'Balcony row','Along this row, shallow iron railings alternate with balconies deep enough to step outside.'],
  e:[true,'Twin doorways','Two pavement covers line up with the paired doors. The pots beside them sit on a much narrower strip of stone.'],
  f:[false,'Calçada by A Mata','The smooth apron cuts through the fan pattern of the small paving stones where cars cross the pavement.'],
- g:[true,'Mar dos Açores','The hostel’s green tile stops at each white pilaster. The three stacked iron balconies sit to one side of the sign.'],
  h:[false,'A Mata','A Mata combines a café and a plant shop. In the game, you can walk past the bar to the skylit plant room.'],
  i:[false,'The pink arcade','The railing across the first floor uses repeating heart-shaped scrolls. A thin cable follows the arches underneath.'],
- j:[true,'A mural in the sun','The portrait spans several storeys on a windowless end wall. Follow the colour down to the strip of bright green.'],
  k:[false,'The gallery bend','Seven short wall sections form this curve. The balcony edges meet at an angle on every join.'],
  l:[true,'Afternoon light','The little stones in this Lisbon pavement form overlapping fans. The pattern is easiest to see near the bottom of the full photo.'],
  m:[true,'Azulejos and ink','Look above the taller cabinet. A faded square breaks the repeated blue-green circles in the tiles.'],
@@ -21,6 +19,8 @@ const deck = {
 
 // Photo key first, game key second. Keep both versions together.
 const landmarks=[
+  {keys:'j6',title:'Rua do Conde de Redondo',field:true,date:'15 December 2026',note:'Two profiles meet high on the end wall. The painted panels turn bright green just above the entrance.'},
+  {keys:'g4',title:'Mar dos Açores',field:true,date:'15 December 2026',note:'Three balconies stack along the left side of the tiled façade. The vertical hostel sign projects out over the pavement.'},
   {"keys":"23","title":"Parque Eduardo VII","note":"The clipped hedges trace a long path downhill. The two rows of lamps frame the distant river.","author":"Jules Verne Times Two","date":"29 April 2020","file":"Empty Parque Eduardo VII during the COVID-19 lockdown, Lisbon, Portugal julesvernex2-2.jpg","url":"https://commons.wikimedia.org/wiki/File:Empty_Parque_Eduardo_VII_during_the_COVID-19_lockdown,_Lisbon,_Portugal_julesvernex2-2.jpg","license":"CC BY-SA 4.0","licenseURL":"https://creativecommons.org/licenses/by-sa/4.0/"},
   {"keys":"01","title":"Casa dos Bicos","note":"Light catches one face of each stone pyramid. Look for the rows that stop at the arched windows.","author":"Alvesgaspar","date":"12 May 2013","file":"Lisboa May 2013-12.jpg","url":"https://commons.wikimedia.org/wiki/File:Lisboa_May_2013-12.jpg","license":"CC BY-SA 3.0","licenseURL":"https://creativecommons.org/licenses/by-sa/3.0/"},
   {"keys":"qr","title":"Ponte 25 de Abril","note":"The suspension cables dip between the towers. The bridge shadow crosses the Tagus diagonally below them.","author":"Mike","date":"27 August 2017","file":"25 De Abril Bridge (226290561).jpeg","url":"https://commons.wikimedia.org/wiki/File:25_De_Abril_Bridge_(226290561).jpeg","license":"CC BY 3.0","licenseURL":"https://creativecommons.org/licenses/by/3.0/"},
