@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111312">
+<meta name="description" content="Six Lisbon views. Race the pixel reveal and spot the in-game shots. Can you beat your friends?">
+<title>Real or RNA VI? · Lisbon</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<body>
+<header><button id="home" aria-label="Return to title"><span class="mark"></span>RNA VI <span>ARCADE</span></button>
+<nav><button id="sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="help" aria-label="How to play">?</button></nav></header>
+<main id="stage"></main>
+<dialog id="photo"><button aria-label="Close image">×</button><img id="full" alt=""><small id="credit"></small><p id="detail"></p></dialog>
+<dialog id="guide"><button id="close" aria-label="Close">×</button><small>FIELD GUIDE / 01</small><h2>How to play</h2>
+<p>Six views of Lisbon. Each starts in blocks and comes into focus over 10 seconds. You have 2 more seconds to decide.</p>
+<p>Daily Lisbon gives everyone the same six views until midnight in Lisbon. Start game draws a fresh set.</p>
+<p>Choose <b>Real</b> for a photograph or <b>RNA VI</b> for an in-game shot. Use the buttons or the left and right arrows.</p>
+<p>Correct guesses earn 1,000 points minus one point every 15 ms. Misses and timeouts earn zero. Total points win. The clock keeps running if you switch tabs.</p>
+<p>Share a challenge at the finish. Everyone gets the same six shots and a round-by-round comparison. Scores are friendly and self-reported.</p>
+</dialog>
+<script src="deck.js"></script><script src="game.js"></script>
+</body></html>
