@@ -110,10 +110,11 @@ function title(){
   screen('title',`<section class="hero"><canvas id="city" aria-hidden="true"></canvas>
     <div class="marquee"><div class="arcade">ARCADE</div>
     <h1 aria-label="Real or RNA VI?"><span class="question">REAL <em>or</em></span><span class="brand">${$('logo').innerHTML}</span></h1>
-    <p>${invite?'Beat '+total(invite.rows)+' points on the same six shots.':'Lisbon street photo or in-game shot?'}</p></div>
+    <p>${invite?'Beat '+total(invite.rows)+' points on the same six shots.':'Guess as each Lisbon scene comes into focus.'}</p></div>
     <div class="console">
-    <div class="modes"><button class="btn" id="start"><span>▶</span> ${invite?'Play challenge':'Quick play'}</button>
-    <button class="btn" id="daily">Daily Lisbon</button></div>
+    <div class="guess-guide" id="guess-guide"><span><kbd aria-label="Left arrow">←</kbd> Real photo</span><em>or</em><span>In-game shot <kbd aria-label="Right arrow">→</kbd></span></div>
+    <div class="modes"><button class="btn" id="start" aria-describedby="guess-guide"><span>▶</span> ${invite?'Play challenge':'Quick play'}</button>
+    <button class="btn" id="daily" aria-describedby="guess-guide">Daily Lisbon</button></div>
     <div class="meta">6 rounds <b>✦</b> 12s per shot</div><div class="more"></div></div></section>`)
   skyline($('city'));watchSky.observe($('city'))
   $('start').onclick=()=>play(invite)
@@ -155,7 +156,7 @@ async function next(){
     <div class="row"><small>${day?"Daily":"Round"} 0${index+1} / 06</small><span class="stats" id="clock">0.00s</span><span class="stats" id="score">${total(rows)} PTS</span></div>
     <div class="frame"><canvas aria-label="Guess this Lisbon scene" width="1536" height="1152" id="shot"></canvas></div>
     <div id="controls"><div class="meter"><div id="fill"></div></div>
-    <div class="actions"><button id="real" class="btn alt"><kbd>←</kbd> Real</button><button id="rna" class="btn">RNA VI <kbd>→</kbd></button></div></div></section>`)
+    <div class="actions"><button id="real" aria-keyshortcuts="ArrowLeft" class="btn alt"><kbd aria-hidden="true">←</kbd> Real photo</button><button id="rna" aria-keyshortcuts="ArrowRight" class="btn">In-game shot <kbd aria-hidden="true">→</kbd></button></div></div></section>`)
   const canvas=$('shot')
   const reveal=prepareReveal(canvas,img)
   function guess(value){

@@ -93,21 +93,31 @@ h1{font:900 min(15vw,22svh)/1 Impact,"Arial Black",sans-serif;color:#fff9f3;tran
 .question{font-size:.62em;-webkit-text-stroke:.088em #26102e;paint-order:stroke fill}
 .question em{font:italic 600 .55em Georgia,serif;color:#ffce91;vertical-align:middle;-webkit-text-stroke:0}
 .brand{display:flex;align-items:center}
-.hero p{font-size:clamp(16px,1.55vw,24px);font-weight:700;text-shadow:0 2px 6px #160823;max-width:90vw;text-wrap:balance}
-.console{top:78%}
+.marquee::before,.console::before{content:"";position:absolute;inset:-12% 0 -18%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 55%,#180a2b73,transparent 71%)}
+.console::before{inset:-46px 0 -10px;background:linear-gradient(transparent,#140921c9 44%,#14092199 90%,transparent)}
+.hero p{font-size:clamp(19px,1.85vw,30px);line-height:1.22;font-weight:750;text-shadow:0 2px 4px #160823;max-width:94vw;text-wrap:balance;padding:.35em 1em;background:linear-gradient(90deg,transparent,#210d2dd9 8% 92%,transparent)}
+.console{top:77%}
+.guess-guide{position:absolute;bottom:calc(100% + clamp(18px,3svh,34px));display:flex;align-items:center;gap:clamp(8px,2vw,24px);font-size:clamp(18px,2.4vw,32px);background:#190d2aec;padding:.42em .82em;border-radius:12px;box-shadow:0 3px 14px #15092266;font-weight:800;text-shadow:0 2px 6px #160823,0 1px 2px #160823;white-space:nowrap}
+.guess-guide span{display:flex;align-items:center;gap:.45em}
+.guess-guide span:last-child{color:#ffd18a}
+.guess-guide em{font:italic 600 .85em Georgia,serif}
+.guess-guide kbd{display:inline-block;font:700 1.1em/1.1 Arial;border:1px solid currentColor;border-bottom-width:3px;background:#1b0e26bb;padding:0 .24em .08em}
+@media(max-width:420px){.guess-guide{font-size:clamp(16px,4.85vw,20px);padding:.5em .55em;gap:.45em}.guess-guide span{gap:.3em}}
+@media(max-width:360px){.guess-guide{font-size:16px}.round .actions .btn{font-size:14px;padding:0 5px}}
+@media(max-height:650px){.hero .modes .btn{margin:0}}
 .modes{display:flex;gap:16px}
 .modes button{min-width:208px;letter-spacing:.08em;text-transform:uppercase;font-size:15px;box-shadow:0 5px #a53869,0 0 0 3px #1e102b}
 #start span{font-size:15px}
 #daily{background:#2f1944;color:#fff0db;border:2px solid #ffbd94;box-shadow:0 5px #73366b,0 0 0 3px #1e102b}
-.hero .meta{gap:12px;margin-top:24px}
+.hero .meta{gap:12px;margin-top:22px;font-size:clamp(12px,1.05vw,16px)}
 .hero .more{margin-top:5px}
 @media(max-width:680px){
   .marquee{top:14%}
   h1{flex-direction:column;font-size:min(29vw,14svh);gap:0}
   .modes{gap:10px}
   .modes button{min-width:0;padding:0 14px;min-height:48px;font-size:12px}
-  .hero p{max-width:78vw}
-  .hero .meta{font-size:10px}
+  .hero p{max-width:96vw;padding-inline:.8em}
+  .hero .meta{font-size:12px}
 }
 .verdict,.caption,.labels{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .verdict{margin-bottom:10px}
