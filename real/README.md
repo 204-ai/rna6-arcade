@@ -4,7 +4,7 @@ Open index.html to play offline. The static site needs no dependencies, accounts
 
 ## Daily Lisbon
 
-Daily Lisbon draws the same six shots for everyone on a given Lisbon calendar day. The date comes from the device clock in the Europe/Lisbon time zone. Both modes open on Ponte 25 de Abril, then draw five other matched locations. Either side can be the guessing image. Each location appears once per game. Existing links keep their original sequence, including single shots from earlier editions.
+Daily Lisbon draws the same six shots for everyone on a given Lisbon calendar day. The date comes from the device clock in the Europe/Lisbon time zone. Both modes open on Ponte 25 de Abril, then draw five other locations. Either side of a photo pair can be the guessing image. A Mata draws the latest render only. Each location appears once per game. Existing links keep their original sequence, including single shots from earlier editions.
 
 ## Share a challenge
 
@@ -48,10 +48,10 @@ The pixel skyline is drawn locally by skyline.js at title layout time. Keep that
 
 ## Street comparisons
 
-Ten pairs are in rotation. RnA Studio uses a matching crop from the 8 December 2026 project survey. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
+Ten photo pairs and one game revision comparison are in rotation. A Mata shows the previous and current game renders, with a link to the real shop on Street View. RnA Studio uses a matching crop from the 8 December 2026 project survey. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
 
 ## Public showcase
 
-Share [the comparison gallery](https://204-ai.github.io/rna6-arcade/real/#showcase) directly. It shows every pair, with the bridge first. The game links to it only after the sixth answer. The link carries no scores or challenge codes. This separation avoids accidental spoilers. The gallery is public.
+Share [the comparison gallery](https://204-ai.github.io/rna6-arcade/real/#showcase) directly. It shows every pair, with the bridge first, Graça second and A Mata third. The game links to it only after the sixth answer. The link carries no scores or challenge codes. This separation avoids accidental spoilers. The gallery is public.
 
 Record the original photo width and height in each pair's size array. Both images should share the same aspect ratio. The gallery uses those dimensions to reserve space before offscreen images load. Check the full view and the 4 by 3 crop on both mobile and desktop.

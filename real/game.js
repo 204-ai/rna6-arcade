@@ -36,7 +36,7 @@ function take(pool,count,random){
 }
 function drawDeck(random=Math.random){
   const bridge=landmarks.find(pair=>pair.title==='Ponte 25 de Abril')
-  const pick=pair=>pair.keys[Math.floor(random()*2)]
+  const pick=pair=>pair.revision?pair.keys[1]:pair.keys[Math.floor(random()*2)]
   const others=take(landmarks.filter(pair=>pair!==bridge),COUNT-1,random)
   return [bridge,...others].map(pick)
 }
@@ -196,17 +196,19 @@ async function next(){
 }
 function creditLine(id){
   const [photo,,,pair]=deck[id]
+  if(pair?.revision)return '<div class="byline"><a href="'+pair.url+'" target="_blank" rel="noopener">See the real storefront on Street View ↗</a></div>'
   if(!photo||!pair)return ''
   if(pair.field)return '<div class="byline">Lisbon field photo · '+pair.date+'</div>'
   return `<div class="byline">Photo © <a href="${pair.url}" target="_blank" rel="noopener">${pair.author}</a> · <a href="${pair.licenseURL}" target="_blank" rel="noopener">${pair.license}</a> · resized &amp; cropped for play</div>`
 }
 function splitView(el,pair,full=false,lazy=false){
   const [photo,render]=pair.keys
+  const [before,after]=pair.revision?['Earlier RNA VI','Latest RNA VI']:['Photo','RNA VI']
   el.innerHTML=`<div class="split">
-    <img alt="RNA VI" draggable="false"><img alt="Photo" draggable="false">
+    <img alt="${after}" draggable="false"><img alt="${before}" draggable="false">
     <div class="rule"><span>‹　›</span></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare photo on left with RNA VI on right">
-    <div class="labels"><button>Photo</button><button>RNA VI</button></div>
+    <input type="range" min="0" max="100" value="50" aria-label="${pair.title} · compare ${before} on left with ${after} on right">
+    <div class="labels"><button>${before}</button><button>${after}</button></div>
     <div class="drag">Drag to compare</div></div>`
   const wrap=el.firstChild,slider=wrap.querySelector('input')
   const [right,left]=wrap.querySelectorAll('img')
@@ -222,7 +224,7 @@ function splitView(el,pair,full=false,lazy=false){
   function move(value){
     slider.value=value
     wrap.style.setProperty('--pos',value+'%')
-    slider.setAttribute('aria-valuetext',value+'% photograph')
+    slider.setAttribute('aria-valuetext',value+'% '+before)
     photoBtn.setAttribute('aria-pressed',String(value===100))
     gameBtn.setAttribute('aria-pressed',String(value===0))
     wrap.classList.toggle('solo',value===0||value===100)
@@ -248,7 +250,7 @@ function inspect(id){
   $('photo').showModal()
 }
 $('photo').onclick=e=>{if(e.target===$('photo')||e.target.id==='exitPhoto')$('photo').close()}
-$('credits').innerHTML=landmarks.filter(pair=>!pair.field).map(({author,file,date,url,license,licenseURL})=>
+$('credits').innerHTML=landmarks.filter(pair=>!pair.field&&!pair.revision).map(({author,file,date,url,license,licenseURL})=>
   `<li><a href="${url}" target="_blank" rel="noopener">${file}</a> © ${author}, ${date} · <a href="${licenseURL}" target="_blank" rel="noopener">${license}</a></li>`).join('')
 function results(){
   resultsURL=location.href
@@ -303,12 +305,13 @@ function results(){
   }
 }
 function showcase(){
-  const ordered=[...landmarks].sort((a,b)=>Number(b.keys==='qr')-Number(a.keys==='qr'))
+  const priority=new Map([['qr',3],['uv',2],['59',1]])
+  const ordered=[...landmarks].sort((a,b)=>(priority.get(b.keys)??0)-(priority.get(a.keys)??0))
   screen('showcase',`<section class="gallery">
     <div class="gallery-head"><div><small>RNA VI　✦　Lisbon showcase</small>
     <h2>Real <em>or</em> RNA VI?</h2></div>
     <button class="btn" id="copyGallery">Copy showcase link</button></div>
-    <p>Drag across each view to compare the photograph on the left with the game on the right.</p>
+    <p>Drag to compare the photo on the left with RNA VI on the right. A Mata shows two versions of the game.</p>
     <div id="galleryNotice" role="status"></div>
     ${ordered.map((pair,i)=>`<article>
       <div class="row"><h3>${pair.title}</h3><small>${String(i+1).padStart(2,'0')} / ${String(ordered.length).padStart(2,'0')}</small></div>
@@ -318,7 +321,6 @@ function showcase(){
   stage.querySelectorAll('.pair').forEach((el,i)=>{
     const pair=ordered[i]
     splitView(el,pair,true,i>0)
-    el.querySelector('input').setAttribute('aria-label',pair.title+' · percentage of photograph visible')
   })
   $('leaveGallery').onclick=()=>$('home').click()
   $('copyGallery').onclick=async()=>{

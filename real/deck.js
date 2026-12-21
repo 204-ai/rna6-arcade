@@ -1,6 +1,5 @@
 // Stable keys keep old challenge links playable. [isPhoto, caption, field note]
 const deck = {
- 5:[false,'A Mata · Anjos','The plant shop and café share a recessed frontage. Look for the line of stickers along the door frame.'],
  a:[false,'Maria Food Hub','The café occupies three arches. The fourth, uphill behind the green doors, belongs to the next premises.'],
  b:[true,'A rounded corner','Look under the red wall. The brackets follow the curve of the balcony, while two separate awnings shade the shop below.'],
  c:[false,'Rua Maria Andrade','The upper floors project over the shops. The strip of shade below them comes from that overhang.'],
@@ -19,6 +18,7 @@ const deck = {
 
 // Photo key first, game key second. Keep both versions together.
 const landmarks=[
+  {keys:'59',revision:true,size:[1600,1000],title:'A Mata · Anjos',note:'Two RNA VI versions of the same doorway. Watch the brass frames and the reflections in the glass beside the café.',url:'https://www.google.com/maps/@?api=1&map_action=pano&pano=PVPGooa9So9ATTJrodmBdQ&heading=60&pitch=-6&fov=46'},
   {keys:'78',size:[960,630],title:'RnA Studio · Rua Ferreira Lapa',field:true,date:'8 December 2026',note:'Six posters on the left, the black studio lettering on the right. Look for the television just above the stone sill at 12A.'},
   {keys:'j6',size:[608,1080],title:'Rua do Conde de Redondo',field:true,date:'15 December 2026',note:'Two profiles meet high on the end wall. The painted panels turn bright green just above the entrance.'},
   {keys:'g4',size:[608,1080],title:'Mar dos Açores',field:true,date:'15 December 2026',note:'Three balconies stack along the left side of the tiled façade. The vertical hostel sign projects out over the pavement.'},
@@ -32,6 +32,6 @@ const landmarks=[
 ]
 for(const pair of landmarks){
   const [photo,game]=pair.keys
-  deck[photo]=[true,pair.title,pair.note,pair]
+  deck[photo]=[!pair.revision,pair.title,pair.note,pair]
   deck[game]=[false,pair.title,pair.note,pair]
 }
