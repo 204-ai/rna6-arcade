@@ -1,6 +1,6 @@
 # Real or RNA VI? · Lisbon
 
-Open index.html to play offline. The static site needs no dependencies, accounts, API or analytics. Select a result row to see the full framing.
+Open index.html to play offline. The A Mata comparison loads Google Street View over the internet after the guess or in the gallery. The static site needs no dependencies, accounts, API or analytics. Select a result row to see the full framing.
 
 ## Daily Lisbon
 
@@ -48,7 +48,7 @@ The pixel skyline is drawn locally by skyline.js at title layout time. Keep that
 
 ## Street comparisons
 
-Ten photo pairs and one game revision comparison are in rotation. A Mata shows the previous and current game renders, with a link to the real shop on Street View. RnA Studio uses a matching crop from the 8 December 2026 project survey. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
+Ten photo pairs and A Mata are in rotation. A Mata shows the game alongside an interactive April 2026 Street View. RnA Studio uses a matching crop from the 8 December 2026 project survey and a higher-resolution spring daylight render. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
 
 ## Public showcase
 

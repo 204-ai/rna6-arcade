@@ -18,7 +18,7 @@ const deck = {
 
 // Photo key first, game key second. Keep both versions together.
 const landmarks=[
-  {keys:'59',revision:true,size:[1600,1000],title:'A Mata · Anjos',note:'Two RNA VI versions of the same doorway. Watch the brass frames and the reflections in the glass beside the café.',url:'https://www.google.com/maps/@?api=1&map_action=pano&pano=PVPGooa9So9ATTJrodmBdQ&heading=60&pitch=-6&fov=46'},
+  {keys:'59',panorama:'https://www.google.com/maps/embed?pb=!4v1797814100777!6m8!1m7!1sPVPGooa9So9ATTJrodmBdQ!2m2!1d38.7231709!2d-9.1328056!3f60!4f-6!5f1.8976955838462648',size:[1600,1000],title:'A Mata · Anjos',note:'Compare the brass doors and stickered entrance. The café door is open in RNA VI.',url:'https://www.google.com/maps/@?api=1&map_action=pano&pano=PVPGooa9So9ATTJrodmBdQ&heading=60&pitch=-6&fov=39'},
   {keys:'78',size:[960,630],title:'RnA Studio · Rua Ferreira Lapa',field:true,date:'8 December 2026',note:'Six posters on the left, the black studio lettering on the right. Look for the television just above the stone sill at 12A.'},
   {keys:'j6',size:[608,1080],title:'Rua do Conde de Redondo',field:true,date:'15 December 2026',note:'Two profiles meet high on the end wall. The painted panels turn bright green just above the entrance.'},
   {keys:'g4',size:[608,1080],title:'Mar dos Açores',field:true,date:'15 December 2026',note:'Three balconies stack along the left side of the tiled façade. The vertical hostel sign projects out over the pavement.'},
@@ -32,6 +32,6 @@ const landmarks=[
 ]
 for(const pair of landmarks){
   const [photo,game]=pair.keys
-  deck[photo]=[!pair.revision,pair.title,pair.note,pair]
+  deck[photo]=[!pair.panorama,pair.title,pair.note,pair]
   deck[game]=[false,pair.title,pair.note,pair]
 }

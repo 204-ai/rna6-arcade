@@ -36,7 +36,7 @@ function take(pool,count,random){
 }
 function drawDeck(random=Math.random){
   const bridge=landmarks.find(pair=>pair.title==='Ponte 25 de Abril')
-  const pick=pair=>pair.revision?pair.keys[1]:pair.keys[Math.floor(random()*2)]
+  const pick=pair=>pair.panorama?pair.keys[1]:pair.keys[Math.floor(random()*2)]
   const others=take(landmarks.filter(pair=>pair!==bridge),COUNT-1,random)
   return [bridge,...others].map(pick)
 }
@@ -143,7 +143,7 @@ async function next(){
   let img
   try{
     const pair=deck[ids[index]][3]
-    if(pair)await Promise.all([...pair.keys].map(load))
+    if(pair&&!pair.panorama)await Promise.all([...pair.keys].map(load))
     img=await load(ids[index])
   }catch{
     if(task!==generation)return
@@ -196,14 +196,20 @@ async function next(){
 }
 function creditLine(id){
   const [photo,,,pair]=deck[id]
-  if(pair?.revision)return '<div class="byline"><a href="'+pair.url+'" target="_blank" rel="noopener">See the real storefront on Street View ↗</a></div>'
+  if(pair?.panorama)return '<div class="byline"><a href="'+pair.url+'" target="_blank" rel="noopener">See the real storefront on Street View ↗</a></div>'
   if(!photo||!pair)return ''
   if(pair.field)return '<div class="byline">Lisbon field photo · '+pair.date+'</div>'
   return `<div class="byline">Photo © <a href="${pair.url}" target="_blank" rel="noopener">${pair.author}</a> · <a href="${pair.licenseURL}" target="_blank" rel="noopener">${pair.license}</a> · resized &amp; cropped for play</div>`
 }
 function splitView(el,pair,full=false,lazy=false){
   const [photo,render]=pair.keys
-  const [before,after]=pair.revision?['Earlier RNA VI','Latest RNA VI']:['Photo','RNA VI']
+  if(pair.panorama){
+    el.innerHTML=`<div class="street-pair"><iframe title="A Mata · Google Street View, April 2026" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><img alt="A Mata · RNA VI" loading="lazy"></div>`
+    el.querySelector('iframe').src=pair.panorama
+    el.querySelector('img').src=source(render)
+    return
+  }
+  const [before,after]=['Photo','RNA VI']
   el.innerHTML=`<div class="split">
     <img alt="${after}" draggable="false"><img alt="${before}" draggable="false">
     <div class="rule"><span>‹　›</span></div>
@@ -250,7 +256,7 @@ function inspect(id){
   $('photo').showModal()
 }
 $('photo').onclick=e=>{if(e.target===$('photo')||e.target.id==='exitPhoto')$('photo').close()}
-$('credits').innerHTML=landmarks.filter(pair=>!pair.field&&!pair.revision).map(({author,file,date,url,license,licenseURL})=>
+$('credits').innerHTML=landmarks.filter(pair=>!pair.field&&!pair.panorama).map(({author,file,date,url,license,licenseURL})=>
   `<li><a href="${url}" target="_blank" rel="noopener">${file}</a> © ${author}, ${date} · <a href="${licenseURL}" target="_blank" rel="noopener">${license}</a></li>`).join('')
 function results(){
   resultsURL=location.href
@@ -311,7 +317,7 @@ function showcase(){
     <div class="gallery-head"><div><small>RNA VI　✦　Lisbon showcase</small>
     <h2>Real <em>or</em> RNA VI?</h2></div>
     <button class="btn" id="copyGallery">Copy showcase link</button></div>
-    <p>Drag to compare the photo on the left with RNA VI on the right. A Mata shows two versions of the game.</p>
+    <p>Drag to compare the photo on the left with RNA VI on the right. At A Mata, explore the live Street View beside the game.</p>
     <div id="galleryNotice" role="status"></div>
     ${ordered.map((pair,i)=>`<article>
       <div class="row"><h3>${pair.title}</h3><small>${String(i+1).padStart(2,'0')} / ${String(ordered.length).padStart(2,'0')}</small></div>
