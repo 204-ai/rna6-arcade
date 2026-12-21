@@ -162,3 +162,46 @@ h1{font:900 min(15vw,22svh)/1 Impact,"Arial Black",sans-serif;color:#fff9f3;tran
 .split iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .split:has(iframe) .labels{top:auto;bottom:32px}
 .split:has(iframe) .drag{top:22%;bottom:auto}
+
+/* Round feedback stays readable once the short centre stamp clears. */
+.hit{--cue:#72ffd0}
+.miss{--cue:#ff876e}
+.timeout{--cue:#ffcf74}
+.urgent #clock{color:#ff997d}
+.urgent #fill{background:#ff876e}
+.revealed .frame{outline:2px solid var(--cue)}
+.verdict{background:#1b0c2d;border:1px solid color-mix(in srgb,var(--cue) 44%,transparent);border-radius:8px;overflow:hidden;gap:4px;padding-right:2.5%;font-weight:800}
+.verdict strong,.stamp strong{font-family:Impact,"Arial Black",sans-serif;font-weight:1000;text-transform:uppercase;letter-spacing:-.03em}
+.verdict strong{background:var(--cue);color:var(--ink);font-size:clamp(15px,4vw,25px);padding:.43em .65em .43em .4em;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.verdict .truth{font-size:clamp(13px,3.55vw,19px)}
+.verdict b,.stamp b{font:900 clamp(12px,3.2vw,17px) monospace;color:var(--cue)}
+.flashcard{display:none;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .flashcard{display:grid;place-items:center;position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse,#170c2d94,transparent 76%);animation:clear-stamp 1.15s both}
+ .stamp{position:relative;text-align:center;transform:rotate(-5deg);filter:drop-shadow(0 6px 0 #1c0c2a) drop-shadow(0 6px 12px #16082466);animation:land .36s both}
+ .stamp strong{display:block;color:var(--ink);background:var(--cue);border:4px solid var(--ink);border-radius:9px;line-height:1.04;font-size:clamp(32px,min(10vw,8svh),72px);padding:.09em .25em .15em;transform:skew(-6deg)}
+ .stamp b{display:inline-block;background:var(--ink);padding:.3em .85em;border-radius:0 0 7px 7px;font-size:clamp(16px,3svh,28px);animation:points-in .23s .13s backwards}
+ .hit .stamp:before,.hit .stamp:after{content:"✦";position:absolute;color:var(--gold);font-size:clamp(26px,6vw,54px);left:-.66em;top:.7em;animation:spark .72s .1s both}
+ .hit .stamp:after{left:auto;right:-.45em;top:-.6em;animation-delay:.19s}
+ .miss .stamp strong{animation:miss .28s .12s}
+ .hit #score{color:var(--cue);animation:pop .38s}
+ .urgent #clock{animation:pop .38s 3 alternate}
+ .revealed #next span{animation:nudge .55s 1.15s 2}
+ .actions .btn,.modes .btn{transition:filter .15s,transform .15s,box-shadow .15s}
+ .actions .btn:hover,.modes .btn:hover{transform:translateY(-2px);filter:brightness(1.09);box-shadow:0 4px #a03560}
+ .actions .btn:active,.modes .btn:active{transform:translateY(1px);box-shadow:none}
+}
+@keyframes clear-stamp{0%,76%{opacity:1}100%{opacity:0}}
+@keyframes land{from{transform:rotate(-12deg) scale(.5);opacity:0}65%{transform:rotate(-3deg) scale(1.08)}}
+@keyframes points-in{from{transform:translateY(-10px);opacity:0}}
+@keyframes spark{0%,100%{transform:scale(0)}40%{transform:scale(1) rotate(45deg)}}
+@keyframes miss{25%,75%{translate:-5px}50%{translate:5px}}
+@keyframes pop{50%{transform:scale(1.13)}}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media(max-height:650px){
+ .revealed .row,.verdict{margin-bottom:6px}
+ .revealed .caption{margin-top:5px;font-size:16px}
+ .revealed .scoreline{min-height:28px}
+ .revealed #next{min-height:44px}
+ .revealed .fact{line-height:1.25}
+}

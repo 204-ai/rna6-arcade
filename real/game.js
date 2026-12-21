@@ -92,13 +92,14 @@ function prepareReveal(canvas,image){
   }
 }
 let day,state,ids,rows,rival,start,raf,generation=0,audio,sound=false
-function tone(f){
+function tone(f,delay=0){
   if(!sound)return
   const osc=audio.createOscillator(),gain=audio.createGain()
+  const at=audio.currentTime+delay
   osc.frequency.value=f
-  gain.gain.setValueAtTime(.055,audio.currentTime)
-  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.17)
-  osc.connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+.18)
+  gain.gain.setValueAtTime(.055,at)
+  gain.gain.exponentialRampToValueAtTime(.001,at+.17)
+  osc.connect(gain).connect(audio.destination);osc.start(at);osc.stop(at+.18)
 }
 $('sound').onclick=()=>{
   if(!audio)audio=new AudioContext()
@@ -177,21 +178,34 @@ async function next(){
     <div class="actions"><button id="real" aria-keyshortcuts="ArrowLeft" class="btn alt"><kbd aria-hidden="true">←</kbd> Real photo</button><button id="rna" aria-keyshortcuts="ArrowRight" class="btn">In-game shot <kbd aria-hidden="true">→</kbd></button></div></div></section>`)
   const canvas=$('shot')
   const reveal=prepareReveal(canvas,img)
+  let urgent=false
   function guess(value){
     if(state!=='playing')return
     const ms=Math.min(LIMIT,Math.floor(performance.now()-start))
     state='answer';cancelAnimationFrame(raf);$('help').disabled=false
     const [photo,caption]=deck[ids[index]],hit=ms<LIMIT&&value===photo
-    const r={ms,hit};rows.push(r);tone(hit?740:165)
+    const r={ms,hit};rows.push(r)
+    tone(hit?554:247);tone(hit?831:165,.09)
     reveal(10000)
     $('score').textContent=total(rows)+' PTS';$('clock').textContent=seconds(ms)
     const id=ids[index],pair=deck[id][3]
     const frame=canvas.parentElement
-    frame.closest('.round').classList.add('revealed')
-    frame.insertAdjacentHTML('beforebegin',`<div class="verdict" role="status">
-      <small class="${hit?'green':'red'}">${hit?'Correct':ms===LIMIT?'Time’s up':'Miss'} · +${points(r)} pts</small>
-      <strong>${photo?'Real photo':'RNA VI'}</strong></div>`)
+    const outcome=hit?'hit':ms===LIMIT?'timeout':'miss'
+    const verdict=hit?'Correct':ms===LIMIT?'Time’s up':'Wrong'
+    const icon=hit?'✓':ms===LIMIT?'◷':'×'
+    const round=frame.closest('.round')
+    round.classList.remove('urgent')
+    round.classList.add('revealed',outcome)
+    frame.insertAdjacentHTML('beforebegin',`<div class="verdict" role="status" aria-atomic="true">
+      <strong><span aria-hidden="true">${icon}</span> ${verdict}</strong>
+      <span class="truth">${photo?'Real photo':'In-game shot'}</span>
+      <b>+${points(r)} PTS</b></div>`)
     if(pair)splitView(frame,pair)
+    frame.insertAdjacentHTML('beforeend',`<div class="flashcard" aria-hidden="true">
+      <div class="stamp"><strong>${icon} ${verdict}</strong><b>+${points(r)} PTS</b></div></div>`)
+    const flash=frame.lastElementChild
+    flash.onanimationend=e=>{if(e.target===flash)flash.remove()}
+    frame.onpointerdown=frame.onfocusin=()=>flash.remove()
     $('controls').innerHTML=`<div class="caption"><strong>${caption}</strong>
       <button id="enlarge">Full view ⤢</button></div>
       <p class="fact"></p>${pair?creditLine(pair.keys[0]):''}
@@ -205,6 +219,7 @@ async function next(){
   function tick(){
     const elapsed=performance.now()-start
     if(elapsed>=LIMIT)return guess(null)
+    if(!urgent&&elapsed>=LIMIT-3000){urgent=true;canvas.closest('.round').classList.add('urgent')}
     reveal(elapsed)
     $('clock').textContent=seconds(elapsed)
     $('fill').style.transform='scaleX('+(1-elapsed/LIMIT)+')'
