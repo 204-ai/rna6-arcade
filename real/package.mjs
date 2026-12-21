@@ -9,7 +9,7 @@ for(const {keys,title} of pairs){
   if(keys.length!==2||keys[0]===keys[1]||[...keys].some(id=>used.has(id)))throw Error('Invalid or repeated pair for '+title)
   for(const id of keys)used.add(id)
 }
-if(ids.length<6||ids.some(id=>!/^[a-z0-9]$/.test(id)))throw Error('Use six or more single-character keys')
+if(ids.length<6||ids.some(id=>!/^[a-z0-9~-]$/.test(id)))throw Error('Use six or more single-character keys')
 const assets=Object.fromEntries(ids.map(k=>[k,'data:image/jpeg;base64,'+read('images/'+k+'.jpg').toString('base64')]))
 const css=read('style.css','utf8').replace(/images\/[a-z-]+\.webp/g,file=>'data:image/webp;base64,'+read(file).toString('base64'))
 const html=read('index.html','utf8')
