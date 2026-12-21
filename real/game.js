@@ -196,28 +196,25 @@ async function next(){
 }
 function creditLine(id){
   const [photo,,,pair]=deck[id]
-  if(pair?.panorama)return '<div class="byline"><a href="'+pair.url+'" target="_blank" rel="noopener">See the real storefront on Street View ↗</a></div>'
+  if(pair?.panorama)return '<div class="byline"><a href="'+pair.url+'" target="_blank" rel="noopener">© Google · Explore the original Street View ↗</a></div>'
   if(!photo||!pair)return ''
   if(pair.field)return '<div class="byline">Lisbon field photo · '+pair.date+'</div>'
   return `<div class="byline">Photo © <a href="${pair.url}" target="_blank" rel="noopener">${pair.author}</a> · <a href="${pair.licenseURL}" target="_blank" rel="noopener">${pair.license}</a> · resized &amp; cropped for play</div>`
 }
 function splitView(el,pair,full=false,lazy=false){
   const [photo,render]=pair.keys
-  if(pair.panorama){
-    el.innerHTML=`<div class="street-pair"><iframe title="A Mata · Google Street View, April 2026" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><img alt="A Mata · RNA VI" loading="lazy"></div>`
-    el.querySelector('iframe').src=pair.panorama
-    el.querySelector('img').src=source(render)
-    return
-  }
+  const reference=pair.panorama
+    ? '<iframe title="A Mata · Google Street View, April 2026" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+    : '<img alt="Photo" draggable="false">'
   const [before,after]=['Photo','RNA VI']
   el.innerHTML=`<div class="split">
-    <img alt="${after}" draggable="false"><img alt="${before}" draggable="false">
+    <img alt="${after}" draggable="false">${reference}
     <div class="rule"><span>‹　›</span></div>
     <input type="range" min="0" max="100" value="50" aria-label="${pair.title} · compare ${before} on left with ${after} on right">
     <div class="labels"><button>${before}</button><button>${after}</button></div>
     <div class="drag">Drag to compare</div></div>`
   const wrap=el.firstChild,slider=wrap.querySelector('input')
-  const [right,left]=wrap.querySelectorAll('img')
+  const [right,left]=wrap.children
   if(lazy)left.loading=right.loading="lazy"
   if(full){
     const aspect=pair.size[0]/pair.size[1]
@@ -225,7 +222,7 @@ function splitView(el,pair,full=false,lazy=false){
     wrap.style.maxWidth=68*aspect+'svh'
     wrap.style.marginInline='auto'
   }
-  right.src=source(render);left.src=source(photo)
+  right.src=source(render);left.src=pair.panorama||source(photo)
   const [photoBtn,gameBtn]=wrap.querySelectorAll('button')
   function move(value){
     slider.value=value
@@ -317,7 +314,7 @@ function showcase(){
     <div class="gallery-head"><div><small>RNA VI　✦　Lisbon showcase</small>
     <h2>Real <em>or</em> RNA VI?</h2></div>
     <button class="btn" id="copyGallery">Copy showcase link</button></div>
-    <p>Drag to compare the photo on the left with RNA VI on the right. At A Mata, explore the live Street View beside the game.</p>
+    <p>Drag to compare the photo on the left with RNA VI on the right. A Mata uses the same slider with Google Street View.</p>
     <div id="galleryNotice" role="status"></div>
     ${ordered.map((pair,i)=>`<article>
       <div class="row"><h3>${pair.title}</h3><small>${String(i+1).padStart(2,'0')} / ${String(ordered.length).padStart(2,'0')}</small></div>

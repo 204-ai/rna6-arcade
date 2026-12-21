@@ -27,7 +27,7 @@ Real shots are Lisbon project field photographs from December 8 and 15. Engine v
 
 ## Lisbon landmarks · Edition 02
 
-Each matched answer shows a split view automatically. Drag across the image or focus the slider and use arrow keys. Select Photo or RNA VI for a single image, then select that label again to restore the split. Full view opens the uncropped comparison. Camera alignment is approximate. The original landmark frames come from the v32 WebGPU study. The A Mata street reference stays private. Its game shot is reserved for old challenges.
+Each matched answer shows a split view automatically. Drag across the image or focus the slider and use arrow keys. Select Photo or RNA VI for a single image, then select that label again to restore the split. Full view opens the uncropped comparison. Camera alignment is approximate. The original landmark frames come from the v32 WebGPU study. A Mata uses an online reference. Its older game shot stays available for old challenges.
 
 The following Wikimedia Commons photos are resized, recompressed and cropped for play under the linked licences. No endorsement is implied.
 
@@ -48,7 +48,7 @@ The pixel skyline is drawn locally by skyline.js at title layout time. Keep that
 
 ## Street comparisons
 
-Ten photo pairs and A Mata are in rotation. A Mata shows the game alongside an interactive April 2026 Street View. RnA Studio uses a matching crop from the 8 December 2026 project survey and a higher-resolution spring daylight render. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
+Ten photo pairs and A Mata are in rotation. A Mata uses a drag slider over a fixed April 2026 Street View. Open the link below it to navigate the panorama. RnA Studio uses a matching crop from the 8 December 2026 project survey and a higher-resolution spring daylight render. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
 
 ## Public showcase
 
