@@ -46,9 +46,9 @@ To add a pair, reserve two unused keys. The first is the photograph, the second 
 
 The pixel skyline is drawn locally by skyline.js at title layout time. Keep that artwork distinct from the main game loading screen. The shared VI lettering and sunset colours carry the identity across. During each round the same centred crop moves from 12 × 9 to 1536 × 1152 over ten seconds. Each level doubles both dimensions so the grid stays fixed during the fade. The last two seconds are fully sharp.
 
-## Edition 04
+## Street comparisons
 
-Nine pairs are in rotation. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
+Ten pairs are in rotation. RnA Studio uses a matching crop from the 8 December 2026 project survey. Mar dos Açores and Rua do Conde de Redondo use project photographs taken on 15 December 2026 with dedicated portrait captures. Carmo and São Bento use revised cameras and Graça uses the updated terrace render. Traffic, trees and neighbouring buildings can differ. Full view shows the original framing of each pair.
 
 ## Public showcase
 

@@ -19,6 +19,7 @@ const deck = {
 
 // Photo key first, game key second. Keep both versions together.
 const landmarks=[
+  {keys:'78',size:[960,630],title:'RnA Studio · Rua Ferreira Lapa',field:true,date:'8 December 2026',note:'Six posters on the left, the black studio lettering on the right. Look for the television just above the stone sill at 12A.'},
   {keys:'j6',size:[608,1080],title:'Rua do Conde de Redondo',field:true,date:'15 December 2026',note:'Two profiles meet high on the end wall. The painted panels turn bright green just above the entrance.'},
   {keys:'g4',size:[608,1080],title:'Mar dos Açores',field:true,date:'15 December 2026',note:'Three balconies stack along the left side of the tiled façade. The vertical hostel sign projects out over the pavement.'},
   {"keys":"23","size":[1600,1122],"title":"Parque Eduardo VII","note":"The clipped hedges trace a long path downhill. The two rows of lamps frame the distant river.","author":"Jules Verne Times Two","date":"29 April 2020","file":"Empty Parque Eduardo VII during the COVID-19 lockdown, Lisbon, Portugal julesvernex2-2.jpg","url":"https://commons.wikimedia.org/wiki/File:Empty_Parque_Eduardo_VII_during_the_COVID-19_lockdown,_Lisbon,_Portugal_julesvernex2-2.jpg","license":"CC BY-SA 4.0","licenseURL":"https://creativecommons.org/licenses/by-sa/4.0/"},
