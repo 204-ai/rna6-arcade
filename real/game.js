@@ -34,9 +34,23 @@ function take(pool,count,random){
   if(pool.length<count)throw Error('Insufficient distinct shots')
   return Array.from({length:count},()=>pool.splice(Math.floor(random()*pool.length),1)[0])
 }
-function drawDeck(random=Math.random){
+function drawDeck(random=Math.random,mode='daily'){
   const bridge=landmarks.find(pair=>pair.title==='Ponte 25 de Abril')
-  const pick=pair=>pair.panorama?pair.keys[1]:pair.keys[Math.floor(random()*2)]
+  const photoChance=mode==='replay'?1/3:.5
+  const pick=pair=>pair.panorama?pair.keys[1]:pair.keys[random()<photoChance?0:1]
+  if(mode==='opening'){
+    const graca=landmarks.find(pair=>pair.title==='Miradouro da Graça')
+    const hostel=landmarks.find(pair=>pair.title==='Mar dos Açores')
+    const intro=[bridge,graca,hostel]
+    const remaining=take(landmarks.filter(pair=>!intro.includes(pair)),COUNT-intro.length,random)
+    const shots=remaining.map(pick)
+    // Keep at least one real photo in the introductory game.
+    if(shots.every((id,i)=>id===remaining[i].keys[1])){
+      const [pair]=take(remaining.filter(pair=>!pair.panorama),1,random)
+      shots[remaining.indexOf(pair)]=pair.keys[0]
+    }
+    return [...intro.map(pair=>pair.keys[1]),...shots]
+  }
   const others=take(landmarks.filter(pair=>pair!==bridge),COUNT-1,random)
   return [bridge,...others].map(pick)
 }
@@ -131,9 +145,13 @@ function title(){
   }
 
 }
+// Shared challenges and Daily Lisbon must replay the same IDs for everyone.
+const openingKey='rna-vi-opening-v1'
+let openingSeen=false
+try{openingSeen=localStorage.getItem(openingKey)==='1'}catch{}
 function play(invite){
   day=invite?.day
-  ids=invite?invite.ids:drawDeck();rival=invite?.rows;rows=[]
+  ids=invite?invite.ids:drawDeck(Math.random,openingSeen?'replay':'opening');rival=invite?.rows;rows=[]
   next()
 }
 async function next(){
@@ -257,6 +275,10 @@ $('photo').onclick=e=>{if(e.target===$('photo')||e.target.id==='exitPhoto')$('ph
 $('credits').innerHTML=landmarks.filter(pair=>!pair.field&&!pair.panorama).map(({author,file,date,url,license,licenseURL})=>
   `<li><a href="${url}" target="_blank" rel="noopener">${file}</a> © ${author}, ${date} · <a href="${licenseURL}" target="_blank" rel="noopener">${license}</a></li>`).join('')
 function results(){
+  if(!day&&!rival&&!openingSeen){
+    openingSeen=true
+    try{localStorage.setItem(openingKey,'1')}catch{}
+  }
   resultsURL=location.href
   const score=total(rows),hits=rows.filter(r=>r.hit),diff=rival&&score-total(rival)
   const bestKey='rna-vi-best-v1'
